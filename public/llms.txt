@@ -1,40 +1,35 @@
 # Churchtown Media
 
-> Churchtown Media Ltd runs Institrace: public sector intelligence, cited to the source. Institrace shows what UK public bodies decide, buy and spend. The company was founded by Damian Roche in Southport.
+> Churchtown Media Ltd is the Southport company that owns and runs two businesses: Institrace, an index of what UK public bodies decide, buy and spend, and Well Tendered, a bid writing service for small UK suppliers. It was founded by Damian Roche, who runs it.
 
 ## About
 
-Churchtown Media Ltd is a small company founded by Damian Roche in Southport. Its main work is Institrace, which launched in October 2026. Institrace reads council and NHS papers, contract notices, spend files and the public registers, and links every record to the file it came from. The company also offers one-to-one consultation on a question about UK public bodies.
+Churchtown Media Ltd is a small company in Southport, founded and run by Damian Roche. It runs two businesses, each on its own site.
 
-Damian Roche is the founder and director. He served in the British Army with the Queen's Guards, then spent twenty years in information, publishing and search. He also publishes four local sites about the Sefton Coast: SouthportGuide.co.uk, FormbyGuide.co.uk, SeftonLinks.com and SeftonCoastWildlife.co.uk. They are named on the about page, and the company's interests are on the disclosure page.
+Damian Roche is the founder and director. He served in the British Army with the Queen's Guards, then spent twenty years in software: programming, web development and cyber security, specialising in architecture. The company is named after Churchtown, the part of Southport where he lives.
 
-## What the company offers
+## What the company runs
 
-- Institrace: new tenders, approvals before tender, contracts ending, buyer spend and supplier checks, from council and NHS papers and the registers. Alerts by email, daily or weekly. Built mainly for suppliers and bid teams; also for public affairs teams, researchers, newsrooms and due diligence. A 14-day trial, no card.
-- Institrace services, built on the same records. Prices are plus VAT:
-  - Market snapshot: one region and trade, or one buyer, in five working days. £295, fixed.
-  - Custom reports: a question answered from the papers, contracts and spend, with every figure cited. From £1,500.
-  - Data feeds: your regions and trades, synced into Salesforce, HubSpot or Dynamics (£1,500 setup, then £250 a month), or sent daily to Power BI or Looker Studio (from £250 a month).
-  - BI dashboards: a dashboard built in your own Power BI or Looker Studio, on a feed that refreshes daily. £2,500 setup, then £250 a month.
-- Consultation: a one-to-one session with Damian on a question about a company, a public body, a contract, a piece of land or a decision, followed by a short written note. The fee is agreed in writing before any work begins.
-- Set up by hand: Damian sets up every Institrace customer himself. A free count of what your words would have caught in 12 months, then the full year run through your words and your alerts set up. £295 once, plus VAT; free for the first ten firms that pay three months or more up front. https://www.institrace.co.uk/setup
+- Institrace (https://www.institrace.co.uk), launched in October 2026: an index of what UK public bodies decide, buy and spend. It reads council and NHS papers, contract notices and spend files, and links every record to the paper, notice or file it came from. Prices, plans and the method are on Institrace's own site.
+- Well Tendered (https://www.welltendered.co.uk), opened in December 2026: bid writing for small UK suppliers. Well Tendered reads the buyer's invitation, writes the bid and fills in every form; the supplier ticks one sheet, signs and sends. A fixed price for each bid; the prices are on Well Tendered's own site.
+
+Institrace's records are the same for every reader. They are not changed or ordered for Well Tendered or its clients.
 
 ## Pages
 
-- [Home](https://www.churchtownmedia.co.uk/): Institrace, with one record from it; services and prices; who runs the company; contact
-- [Services and prices](https://www.churchtownmedia.co.uk/#services): a row of the home page
+- [Home](https://www.churchtownmedia.co.uk/): the two businesses, who runs the company, how to write to it
 - [About Damian Roche](https://www.churchtownmedia.co.uk/about)
 - [Contact](https://www.churchtownmedia.co.uk/contact)
-- [Disclosure](https://www.churchtownmedia.co.uk/disclosure)
+- [Disclosure](https://www.churchtownmedia.co.uk/disclosure): the interests of the company and its director
 - [Privacy](https://www.churchtownmedia.co.uk/privacy)
 - [Terms](https://www.churchtownmedia.co.uk/terms)
 
-## Related sites
+## The two businesses' own sites
 
 - [Institrace](https://www.institrace.co.uk)
-- [Institrace pricing](https://www.institrace.co.uk/pricing)
-- [Institrace services](https://www.institrace.co.uk/services)
-- [Institrace methodology](https://www.institrace.co.uk/methodology)
+- [Institrace contact](https://www.institrace.co.uk/contact)
+- [Well Tendered](https://www.welltendered.co.uk)
+- [Well Tendered contact](https://www.welltendered.co.uk/contact)
 
 ## Company
 

@@ -1,7 +1,7 @@
-import { INSTITRACE_URL, TAGLINE } from "./institrace";
+import { INSTITRACE_SAYS, INSTITRACE_URL } from "./institrace";
+import { WELLTENDERED_SAYS, WELLTENDERED_URL } from "./welltendered";
 import {
   ABOUT_DESCRIPTION,
-  CONSULTATION_DESCRIPTION,
   CONTACT_DESCRIPTION,
   NAP,
   OG_IMAGE,
@@ -52,14 +52,17 @@ export function organizationNode() {
       INSTITRACE_URL,
       "https://find-and-update.company-information.service.gov.uk/company/16960442",
     ],
-    slogan: TAGLINE,
+    /** The two businesses the company owns and runs, each on its own site. */
+    brand: [
+      { "@type": "Brand", name: "Institrace", url: INSTITRACE_URL },
+      { "@type": "Brand", name: "Well Tendered", url: WELLTENDERED_URL },
+    ],
     knowsAbout: [
-      "UK public sector intelligence",
       "UK council and NHS papers",
       "Public sector tenders and contracts",
-      "Buyer spend",
-      "Supplier checks",
+      "Bid writing for public sector tenders",
       "Institrace",
+      "Well Tendered",
     ],
   };
 }
@@ -71,8 +74,8 @@ export function personNode() {
     name: "Damian Roche",
     jobTitle: "Founder",
     description:
-      "Founder of Churchtown Media Ltd, which runs Institrace. Army veteran with twenty years in information, publishing and search.",
-    knowsAbout: ["UK public sector intelligence", "Public sector tenders and contracts", "Search"],
+      "Founder of Churchtown Media Ltd, which runs Institrace and Well Tendered. Army veteran with twenty years in programming, web development, cyber security and software architecture.",
+    knowsAbout: ["Software architecture", "Web development", "Cyber security", "Public sector tenders and contracts"],
     worksFor: { "@id": ORG_ID },
     url: pageUrl("/about"),
     image: `${SITE_URL}/images/about/damian-rspb-marshside.webp`,
@@ -134,8 +137,8 @@ export function webPageGraph(opts: {
 }
 
 /**
- * The home page: the page itself, the consultation (its Services row, which replaced /services on 11 Nov 2026) and
- * Institrace (its Institrace row, which replaced /case-studies).
+ * The home page: the page itself and the two businesses it shows, Institrace and Well Tendered, each provided by the
+ * company (7 Dec 2026). The section they sit in keeps the id "services", where the old addresses still land.
  */
 export function homeGraph() {
   const url = SITE_URL;
@@ -154,23 +157,23 @@ export function homeGraph() {
         publisher: { "@id": ORG_ID },
       },
       {
-        "@type": "Service",
-        "@id": `${url}/#consultation`,
-        name: "Consultation on UK public bodies",
-        serviceType: "Consultation",
-        provider: { "@id": ORG_ID },
-        url: `${url}/#services`,
-        areaServed: { "@type": "Country", name: "United Kingdom" },
-        description: CONSULTATION_DESCRIPTION,
-      },
-      {
         "@type": "WebApplication",
         "@id": `${url}/#institrace`,
         name: "Institrace",
         url: INSTITRACE_URL,
-        description: TAGLINE,
+        description: INSTITRACE_SAYS,
         applicationCategory: "BusinessApplication",
         operatingSystem: "Any",
+        provider: { "@id": ORG_ID },
+      },
+      {
+        "@type": "Service",
+        "@id": `${url}/#welltendered`,
+        name: "Well Tendered",
+        serviceType: "Bid writing",
+        url: WELLTENDERED_URL,
+        description: WELLTENDERED_SAYS,
+        areaServed: { "@type": "Country", name: "United Kingdom" },
         provider: { "@id": ORG_ID },
       },
     ],

@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
-/** The tab icon: C and M joined by the wordmark's teal bar, on white. */
+/** The tab icon: the node, straw on the deep teal (scripts/draw-icons.mjs draws the same mark as files). */
 export default function Icon() {
   return new ImageResponse(
     (
@@ -14,15 +14,11 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#ffffff",
-          color: "#1a1a18",
-          fontSize: 15,
-          fontWeight: 600,
+          background: "#143F3B",
+          borderRadius: 7,
         }}
       >
-        <span>C</span>
-        <span style={{ width: 2, height: 16, backgroundColor: "#277370", margin: "0 3px" }} />
-        <span>M</span>
+        <div style={{ width: 12, height: 12, borderRadius: 6, background: "#ECDCB0" }} />
       </div>
     ),
     { ...size }

@@ -1,5 +1,5 @@
 import type { Viewport } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -7,16 +7,25 @@ import JsonLd from "./components/JsonLd";
 import { rootMetadata } from "@/lib/seo";
 import { siteGraph } from "@/lib/schema";
 
-/** One face for everything, as Institrace uses: Inter. */
-const sans = Inter({
-  subsets: ["latin"],
+/**
+ * Two faces, the files Well Tendered serves (7 Dec 2026): Inter for text, labels and buttons, Bricolage Grotesque for
+ * headlines. Both are variable fonts under the SIL Open Font Licence (app/fonts/OFL-*.txt).
+ */
+const sans = localFont({
+  src: "./fonts/inter-latin-wght-normal.woff2",
   variable: "--font-sans",
   display: "swap",
-  weight: ["400", "500", "600"],
+  weight: "100 900",
+});
+const head = localFont({
+  src: "./fonts/bricolage-grotesque-latin-opsz-normal.woff2",
+  variable: "--font-head",
+  display: "swap",
+  weight: "200 800",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#f5f3ef",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -30,7 +39,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-GB" className={`${sans.variable} scroll-smooth`}>
+    <html lang="en-GB" className={`${sans.variable} ${head.variable} scroll-smooth`}>
       <head>
         <script
           src="https://analytics.ahrefs.com/analytics.js"
@@ -43,7 +52,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <JsonLd data={siteGraph()} />
-        <div className="sheet">
+        <div className="wrap">
           <Navbar />
           <main id="main">{children}</main>
           <Footer />

@@ -3,16 +3,14 @@ export const OG_IMAGE_PATH = "/opengraph-image";
 export const OG_IMAGE = `${SITE_URL}${OG_IMAGE_PATH}`;
 
 export const SITE_NAME = "Churchtown Media";
-export const SITE_TITLE = "Churchtown Media | UK public sector intelligence";
+export const SITE_TITLE = "Churchtown Media | The company behind Institrace and Well Tendered";
 export const SITE_DESCRIPTION =
-  "Churchtown Media runs Institrace: what UK public bodies decide, buy and spend, cited to the source. Founded by Damian Roche in Southport.";
+  "The Southport company behind Institrace, an index of what UK public bodies decide, buy and spend, and Well Tendered, bid writing for small suppliers.";
 
 export const ABOUT_DESCRIPTION =
-  "Damian Roche founded Churchtown Media in Southport. Army veteran, twenty years in information, publishing and search, and the builder of Institrace.";
-export const CONSULTATION_DESCRIPTION =
-  "One-to-one consultation with Damian Roche on a question about UK public bodies, using Institrace, followed by a short written note. The fee is agreed in writing first.";
+  "Damian Roche founded Churchtown Media in Southport. Army veteran, twenty years in programming, web development, cyber security and software architecture, and the builder of Institrace and Well Tendered.";
 export const CONTACT_DESCRIPTION =
-  "Write to Damian Roche at Churchtown Media about a consultation, Institrace for your team, or a report, data feed or dashboard.";
+  "Write to Damian Roche at Churchtown Media. Questions about Institrace or a bid go quickest through their own sites.";
 
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const PERSON_ID = `${SITE_URL}/about#founder`;

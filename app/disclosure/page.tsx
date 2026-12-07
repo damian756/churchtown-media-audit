@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/seo";
 import { webPageGraph } from "@/lib/schema";
 
 const DESCRIPTION =
-  "The interests of Churchtown Media Ltd and its director, Damian Roche: Institrace, the Sefton Coast sites, and former projects.";
+  "The interests of Churchtown Media Ltd and its director, Damian Roche: Institrace, Well Tendered, its local guide sites, and former projects.";
 
 export const metadata = pageMeta({
   title: "Disclosure",
@@ -14,7 +14,7 @@ export const metadata = pageMeta({
 
 export default function DisclosurePage() {
   return (
-    <article className="doc legal">
+    <article className="card doc">
       <JsonLd
         data={webPageGraph({
           path: "/disclosure",
@@ -23,7 +23,7 @@ export default function DisclosurePage() {
         })}
       />
       <h1>Disclosure</h1>
-      <p>Last updated: 5 October 2026.</p>
+      <p>Last updated: 7 December 2026.</p>
 
       <h2>The company</h2>
       <p>
@@ -38,13 +38,27 @@ export default function DisclosurePage() {
           index run by Churchtown Media Ltd.
         </li>
         <li>
+          <OutLink href="https://www.welltendered.co.uk">Well Tendered</OutLink>, a bid writing
+          service for small UK suppliers, run by Churchtown Media Ltd.
+        </li>
+        <li>
           The Sefton Coast Network, local editorial sites published by Churchtown Media Ltd:
           SouthportGuide.co.uk, FormbyGuide.co.uk, SeftonLinks.com and
           SeftonCoastWildlife.co.uk. SouthportGuide carries paid listings from local
           businesses. Its editorial coverage does not depend on whether a business pays for a
           listing.
         </li>
+        <li>
+          The Lakes network, local editorial sites published by Churchtown Media Ltd:
+          TheLakesGuide.co.uk, HikeTheLakes.com and TheLakesWildlife.co.uk.
+        </li>
       </ul>
+
+      <h2>Institrace and Well Tendered</h2>
+      <p>
+        Both are run by Churchtown Media Ltd. Institrace&apos;s records are the same for every
+        reader. They are not changed or ordered for Well Tendered or its clients.
+      </p>
 
       <h2>Former interests</h2>
       <ul>

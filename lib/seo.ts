@@ -13,7 +13,7 @@ export const ogImage = {
   url: OG_IMAGE_PATH,
   width: 1200,
   height: 630,
-  alt: "Churchtown Media builds and runs Institrace.",
+  alt: "Churchtown Media: the company behind Institrace and Well Tendered.",
 };
 
 export function pageMeta(opts: {
@@ -57,14 +57,13 @@ export const rootMetadata: Metadata = {
   applicationName: SITE_NAME,
   authors: [{ name: "Damian Roche", url: SITE_URL }],
   keywords: [
-    "UK public sector intelligence",
-    "UK council tenders",
-    "contracts ending",
-    "council and NHS papers",
-    "Institrace",
     "Churchtown Media",
+    "Institrace",
+    "Well Tendered",
     "Damian Roche",
     "Southport",
+    "council and NHS papers",
+    "bid writing",
   ],
   openGraph: {
     title: SITE_TITLE,

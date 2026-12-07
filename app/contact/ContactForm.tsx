@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { NAP } from "@/lib/site";
 
 /** The message form (Formspree). The page around it is app/contact/page.tsx. */
@@ -34,9 +35,9 @@ export default function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="form" role="status">
+      <div className="card form sent" role="status">
         <p>Thank you. Your message has been sent, and Damian will reply by email.</p>
-        <button type="button" onClick={() => setStatus("idle")} className="btn">
+        <button type="button" onClick={() => setStatus("idle")} className="btn deep">
           Send another message
         </button>
       </div>
@@ -44,47 +45,40 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="form">
-      <div className="pair">
-        <div>
-          <label htmlFor="name">Name</label>
-          <input id="name" name="name" type="text" required autoComplete="name" className="input" />
-        </div>
-        <div>
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            placeholder="Your email address"
-            className="input"
-          />
-        </div>
+    <form onSubmit={handleSubmit} className="card form">
+      <div className="two">
+        <label>
+          Name
+          <input name="name" type="text" required autoComplete="name" />
+        </label>
+        <label>
+          Email
+          <input name="email" type="email" required autoComplete="email" placeholder="Your email address" />
+        </label>
       </div>
-      <div>
-        <label htmlFor="service">This is about</label>
-        <select id="service" name="service" className="input">
+      <label>
+        This is about
+        <select name="service">
+          <option>The company</option>
           <option>A consultation</option>
-          <option>Institrace for my team</option>
-          <option>A report, data feed or dashboard</option>
+          <option>Press</option>
           <option>Something else</option>
         </select>
-      </div>
-      <div>
-        <label htmlFor="message">Your question</label>
+      </label>
+      <label>
+        Your question
         <textarea
-          id="message"
           name="message"
           required
           rows={6}
           placeholder="A line about you, your question, and any dates that matter."
-          className="input"
         />
-      </div>
-      <div>
-        <button type="submit" disabled={status === "submitting"} className="btn">
+      </label>
+      <div className="send">
+        <p>
+          Your message goes to Damian. See the <Link href="/privacy">privacy notice</Link>.
+        </p>
+        <button type="submit" disabled={status === "submitting"} className="btn deep">
           {status === "submitting" ? "Sending" : "Send message"}
         </button>
       </div>

@@ -1,48 +1,36 @@
 import Link from "next/link";
-import OutLink from "./OutLink";
+import Wordmark from "./Wordmark";
 import { NAP } from "@/lib/site";
 
-/**
- * The foot of every page, as a letterhead prints it: the company's name, where it is registered, its number, its
- * registered office, its VAT and ICO numbers. Then the legal links.
- */
+/** The foot of every page: the wordmark, then the company as a letterhead prints it, then the legal links. */
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="foot">
-      <div className="row">
-        <h2>Company</h2>
-        <p className="body lines">
-          <span>
-            {NAP.legalName}, registered in England and Wales,{" "}
-            <span className="nw">company number {NAP.companyNumber}.</span>
-          </span>
-          <span>
-            Registered office: {NAP.streetAddress},{" "}
-            <span className="nw">
-              {NAP.addressLocality}, {NAP.postalCode}.
-            </span>
-          </span>
-          <span>
-            <span className="nw">VAT number {NAP.vatId}.</span>{" "}
-            <span className="nw">ICO registration {NAP.icoNumber}.</span>
-          </span>
-        </p>
-      </div>
-      <div className="foot-base">
-        <span>
-          © {year} {NAP.legalName}
+      <div>
+        <span className="wm">
+          <Wordmark />
         </span>
-        <nav aria-label="Legal">
+        <br />© {year} {NAP.legalName}
+      </div>
+      <p className="co">
+        <span className="fl">Registered in England and Wales, company number {NAP.companyNumber}.</span>{" "}
+        <span className="fl">
+          Registered office: {NAP.streetAddress}, {NAP.addressLocality}, {NAP.postalCode}.
+        </span>
+        <br />
+        <span className="fl s">VAT number {NAP.vatId}.</span>{" "}
+        <span className="fl s">ICO registration {NAP.icoNumber}.</span>
+        <span className="lg">
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/disclosure">Disclosure</Link>
-          <OutLink href="https://www.linkedin.com/in/damian-roche/" className="">
+          <a href="https://www.linkedin.com/in/damian-roche/" target="_blank" rel="noopener noreferrer">
             LinkedIn
-          </OutLink>
-        </nav>
-      </div>
+          </a>
+        </span>
+      </p>
     </footer>
   );
 }

@@ -3,7 +3,7 @@ import { webPageGraph } from "@/lib/schema";
 
 export default function PrivacyPage() {
   return (
-    <article className="doc legal">
+    <article className="card doc">
       <JsonLd
         data={webPageGraph({
           path: "/privacy",

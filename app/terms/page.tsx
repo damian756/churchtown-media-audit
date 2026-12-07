@@ -3,13 +3,13 @@ import { webPageGraph } from "@/lib/schema";
 
 export default function TermsPage() {
   return (
-    <article className="doc legal">
+    <article className="card doc">
       <JsonLd
         data={webPageGraph({
           path: "/terms",
           name: "Terms",
           description:
-            "Terms for Churchtown Media Ltd, the Southport company behind Institrace.",
+            "Terms for Churchtown Media Ltd, the Southport company behind Institrace and Well Tendered.",
         })}
       />
       <h1>Terms</h1>

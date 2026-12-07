@@ -1,21 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "./components/JsonLd";
-import OutLink from "./components/OutLink";
+import Village from "./components/Village";
+import { InstitraceMark, WellTenderedMark } from "./components/Marks";
 import { pageMeta } from "@/lib/seo";
 import { NAP, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 import { homeGraph } from "@/lib/schema";
-import {
-  INSTITRACE_LAUNCHED,
-  INSTITRACE_SERVICES_URL,
-  INSTITRACE_SETUP_URL,
-  INSTITRACE_SIGNUP_URL,
-  INSTITRACE_URL,
-  PRICE_ROWS,
-  SETUP,
-  HOME_RECORD as R,
-  seatTerms,
-} from "@/lib/institrace";
+import { HOME_RECORD as R, INSTITRACE_URL, SEAT, seatTerms } from "@/lib/institrace";
+import { HOME_BID as B, WELLTENDERED_URL, wellTenderedFromPrice } from "@/lib/welltendered";
 
 export const metadata = pageMeta({
   title: SITE_TITLE,
@@ -23,210 +15,167 @@ export const metadata = pageMeta({
   path: "/",
 });
 
-/** Regenerated hourly, so the seat's price changes over by itself on 1 January 2027 (lib/institrace.ts seatTerms). */
+/**
+ * Regenerated hourly, so the seat's price changes over by itself on 1 January 2027 (lib/institrace.ts seatTerms) and
+ * a change to Well Tendered's price reaches the page (lib/welltendered.ts).
+ */
 export const revalidate = 3600;
 
 /**
- * The home page (Damian's pick, 11 Nov 2026: version 1 of mocks/home-v1.html). The letterhead's masthead and foot,
- * a full-width body: the opening with two buttons, one record from Institrace as a card, what you can buy (the seat
- * and the set-up first, the other services as a compact list), and who runs it. /services lands on #services.
+ * The home page (Damian, 7 Dec 2026: the company's site "needs to be the site that owns institrace and well tendered,
+ * and needs to look like it"; his pick of the mock-up, "Yes, carry on", then "Yes, build it"). The opening on the deep
+ * panel with the drawing of Churchtown; the two businesses side by side, each with one real example, its price and one
+ * button; who runs it; a way to write to the company. Duly and Hazel stand on their own cards' top edges and wave
+ * across the gap: the one place the two meet. The old addresses that land on #services land on the two businesses.
  */
-export default function Home() {
+export default async function Home() {
   const seat = seatTerms();
+  const bidFrom = await wellTenderedFromPrice();
 
   return (
     <>
       <JsonLd data={homeGraph()} />
 
-      <section className="open has-fig">
-        <h1>Churchtown Media builds and runs Institrace.</h1>
-        <div className="open-words">
-          <p className="say">
-            Institrace, launched in {INSTITRACE_LAUNCHED}, shows what UK councils and NHS bodies
-            plan to buy, who holds each contract and when it ends, and what each body pays, read
-            from their own papers and linked to the source. The company is based in Southport.
-            Damian Roche founded it and <span className="nw">runs it.</span>
+      <section className="hero">
+        <div className="words">
+          <p className="eyebrow">{NAP.legalName}</p>
+          <h1>
+            The company behind <span className="hl">Institrace</span> and{" "}
+            <span className="hl">Well Tendered.</span>
+          </h1>
+          <p className="lede">
+            A small company in Southport, founded and run by <span className="nw">Damian Roche.</span>
           </p>
-          <div className="btns">
-            <a className="btn" href={INSTITRACE_URL} target="_blank" rel="noopener noreferrer">
-              Open Institrace
-            </a>
-            <Link className="btn btn-2" href="/contact">
-              Write to Damian
-            </Link>
-          </div>
         </div>
-        {/* Damian marked this space, 11 Nov 2026: "put an image here, something nice". Beside the words on a
-            desk, as tall as they are (the record card does not move); under the buttons at 900px and below.
-            The photograph is Damian Roche's own: he confirmed on 11 Nov 2026 that it is his and that it goes on
-            the Churchtown Media home page. */}
-        <figure className="open-fig">
-          <div className="open-ph">
-            <Image
-              src="/images/churchtown-village-evening.jpg"
-              alt="The Hesketh Arms in Churchtown village, Southport, on a winter evening."
-              width={2000}
-              height={896}
-              sizes="(min-width: 901px) 320px, 100vw"
-              preload
-            />
-          </div>
-          <figcaption>
-            Churchtown, Southport: the village the company is <span className="nw">named after.</span>
-          </figcaption>
-        </figure>
+        <Village />
       </section>
 
-      <figure className="record" aria-label="One record from Institrace">
-        <p className="record-kind">From Institrace: an approval to procure, in a council paper</p>
-        <p className="record-title">{R.title}</p>
-        <p className="record-where">
-          {R.body.name}, {R.summary}
-        </p>
-        <div className="tl">
-          <p className="tl-d">
-            {R.decided.short}
-            <small>In the papers</small>
-          </p>
-          <p className="tl-gap">
-            <b>
-              {R.leadDays} days<small>before the tender</small>
-            </b>
-          </p>
-          <p className="tl-d tl-end">
-            {R.tender.short}
-            <small>Tender notice</small>
-          </p>
-        </div>
-        <blockquote>{`“${R.quote}”`}</blockquote>
-        <p className="record-src">
-          Sources: <OutLink href={R.body.href}>{R.body.name}</OutLink>,{" "}
-          <OutLink href={R.paper.href}>{R.paper.title}</OutLink>, page {R.paper.page}; the tender
-          notice, <OutLink href={R.tender.href}>{R.tender.ref}</OutLink>, on{" "}
-          <span className="nw">Find a Tender.</span>
-        </p>
-        <p className="record-finding">
-          In Institrace&apos;s report <OutLink href={R.report.href}>{R.report.title}</OutLink>,{" "}
-          {R.finding}
-        </p>
-      </figure>
-
-      <section className="sec" id="services">
-        <h2>What you can buy</h2>
-        <div className="offers">
-          <article className="offer">
-            <h3>An Institrace seat</h3>
-            <p className="offer-price">
-              £{seat.individual} <small>a month, plus VAT</small>
+      <section className="band" id="services" aria-labelledby="runs">
+        <h2 id="runs">What we run</h2>
+        <p className="sub">Two businesses, each on its own site.</p>
+        <div className="runs">
+          <article className="biz it">
+            <p className="k">The public record</p>
+            <InstitraceMark />
+            <p className="say">
+              An index of what UK public bodies decide, buy and spend. Every record is linked to the
+              paper, notice or file it <span className="nw">came from.</span>
             </p>
-            <p className="offer-terms">{seat.terms}</p>
-            <ul className="offer-what">
-              <li>
-                Approvals in council and NHS papers, before <span className="nw">the tender</span>
-              </li>
-              <li>
-                New tenders in your trades and regions, daily <span className="nw">or weekly</span>
-              </li>
-              <li>
-                Contracts ending, with the supplier that holds <span className="nw">each one</span>
-              </li>
-              <li>
-                Teams of three to ten: £{seat.team} a person <span className="nw">a month</span>
-              </li>
-            </ul>
-            <div className="btns">
-              <a className="btn" href={INSTITRACE_SIGNUP_URL} target="_blank" rel="noopener noreferrer">
-                Start the free trial
+            <div className="one">
+              <p className="lab">One record</p>
+              <p className="what">{R.title}</p>
+              <p className="by">{R.body.name}</p>
+              <div className="span">
+                <div>
+                  <b>{R.decided.short}</b>
+                  <small>In the papers</small>
+                </div>
+                <div className="mid">
+                  <span>{R.leadDays} days</span>
+                </div>
+                <div className="end">
+                  <b>{R.tender.short}</b>
+                  <small>Tender notice</small>
+                </div>
+              </div>
+            </div>
+            <div className="go">
+              <p>
+                <b>A seat is £{seat.individual} a month, plus VAT.</b>
+                <br />
+                {SEAT.trialDays} days free, no card.
+              </p>
+              <a className="btn deep" href={INSTITRACE_URL} target="_blank" rel="noopener noreferrer">
+                Open Institrace
               </a>
             </div>
           </article>
-          <article className="offer">
-            <h3>Set up for you, by hand</h3>
-            <p className="offer-price">
-              £{SETUP.price} <small>once, plus VAT</small>
+
+          {/* Duly (Institrace) and Hazel (Well Tendered). Duly's file is written by the institrace repo's
+              scripts/illustrations/duly-churchtown-media.ts and pinned there by hash; Hazel's is her own export.
+              Neither is redrawn here, and neither appears anywhere else on this site. Decorative. */}
+          <div className="meet" aria-hidden="true">
+            <Image src="/duly-hello.svg" alt="" width={187} height={200} unoptimized />
+            <Image className="hz" src="/hazel-hello.svg" alt="" width={280} height={216} unoptimized />
+          </div>
+
+          <article className="biz wt">
+            <p className="k">The service</p>
+            <WellTenderedMark />
+            <p className="say">
+              Bid writing for small UK suppliers. We read the invitation, write the bid and fill in
+              every form. You tick, sign <span className="nw">and send.</span>
             </p>
-            <p className="offer-terms">{SETUP.freeTerms}</p>
-            <ul className="offer-what">
-              <li>
-                Tell Damian what you sell, in a <span className="nw">few words</span>
-              </li>
-              <li>
-                Free: what your words would have caught <span className="nw">in 12 months</span>
-              </li>
-              <li>
-                He runs the year through them; you mark <span className="nw">yes or no</span>
-              </li>
-              <li>
-                Then your alerts, each morning or <span className="nw">once a week</span>
-              </li>
-            </ul>
-            <div className="btns">
-              <a className="btn btn-2" href={INSTITRACE_SETUP_URL} target="_blank" rel="noopener noreferrer">
-                Get the free count
+            <div className="one">
+              <p className="lab">One real bid</p>
+              <p className="what">{B.title}</p>
+              <p className="by">{B.client}</p>
+              <div className="span">
+                <div>
+                  <b>{B.from.figure}</b>
+                  <small>{B.from.label}</small>
+                </div>
+                <div className="mid">
+                  <span>became</span>
+                </div>
+                <div className="end">
+                  <b>{B.to.figure}</b>
+                  <small>{B.to.label}</small>
+                </div>
+              </div>
+            </div>
+            <div className="go">
+              <p>
+                <b>From £{bidFrom.toLocaleString("en-GB")} a bid, before VAT.</b>
+                <br />A fixed price for each bid.
+              </p>
+              <a className="btn straw" href={WELLTENDERED_URL} target="_blank" rel="noopener noreferrer">
+                Visit Well Tendered
               </a>
             </div>
           </article>
         </div>
-
-        <div className="more">
-          <h3>Also from Institrace</h3>
-          <ul>
-            {PRICE_ROWS.map((r) => (
-              <li key={r.title}>
-                <b>{r.title}</b>
-                <span>{r.text}</span>
-                <em>{r.price}</em>
-              </li>
-            ))}
-          </ul>
-          <p className="more-note">
-            Prices are plus VAT; the detail is on{" "}
-            <OutLink href={INSTITRACE_SERVICES_URL}>Institrace&apos;s services page</OutLink>. A
-            consultation with Damian on a question about the public record, with a written note, is
-            priced in writing before any work begins:{" "}
-            <Link href="/contact" className="nw">
-              write to Damian
-            </Link>
-            .
-          </p>
-        </div>
+        <p className="same">
+          Institrace&apos;s records are the same for every reader. They are not changed or ordered for
+          Well Tendered or its clients. <Link href="/disclosure">Disclosure</Link>
+        </p>
       </section>
 
-      <section className="sec" id="contact">
-        <h2>Who runs it</h2>
+      <section className="band" aria-labelledby="who">
+        <h2 id="who">Who runs it</h2>
         <div className="who">
-          <div className="who-ph">
-            <Image
-              src="/images/damian-roche.webp"
-              alt="Damian Roche"
-              width={690}
-              height={744}
-              sizes="(min-width: 721px) 176px, 144px"
-            />
-          </div>
+          <Image
+            src="/images/damian-roche.webp"
+            alt="Damian Roche"
+            width={690}
+            height={744}
+            sizes="168px"
+          />
           <div>
             <p>
-              Damian Roche founded Churchtown Media and is its director. He served in the British
-              Army with the Queen&apos;s Guards, then spent twenty years in information, publishing and
-              search. He lives in Churchtown, the part of Southport the company is{" "}
-              <span className="nw">named after.</span>
+              Damian Roche founded Churchtown Media and is its director. He served in the British Army
+              with the Queen&apos;s Guards, then spent twenty years in software: programming, web
+              development and cyber security, specialising in architecture. He lives in Churchtown,
+              the part of Southport the company is <span className="nw">named after.</span>
             </p>
-            <p>
-              He sets up every Institrace customer himself, <span className="nw">by hand.</span>
-            </p>
-            <p className="who-reach">
-              <a href={`mailto:${NAP.emailDamian}`}>{NAP.emailDamian}</a>,{" "}
-              <a className="nw" href={`tel:${NAP.telephone}`}>
-                {NAP.telephoneDisplay}
+            <p className="reach">
+              <Link href="/about">About Damian</Link>, or write to{" "}
+              <a href={`mailto:${NAP.emailDamian}`} className="nw">
+                {NAP.emailDamian}
               </a>
-              , or the <Link href="/contact">contact form</Link>.{" "}
-              <Link href="/about" className="nw">
-                About Damian
-              </Link>
-              .
             </p>
           </div>
         </div>
+      </section>
+
+      <section className="close">
+        <div>
+          <h2>Write to the company</h2>
+          <p>For anything that belongs to neither business.</p>
+        </div>
+        <Link className="btn deep" href="/contact">
+          Contact
+        </Link>
       </section>
     </>
   );

@@ -7,13 +7,13 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="lead">
+    <article className="card doc">
       <h1>Page not found</h1>
       <p>
-        It may have moved when the site was rebuilt. The <Link href="/">home page</Link> has
-        everything the company does, and the <Link href="/contact">contact page</Link> reaches{" "}
+        It may have moved when the site was rebuilt. The <Link href="/">home page</Link> shows the two
+        businesses the company runs, and the <Link href="/contact">contact page</Link> reaches{" "}
         <span className="nw">Damian Roche.</span>
       </p>
-    </section>
+    </article>
   );
 }
