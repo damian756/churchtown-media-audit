@@ -9,7 +9,7 @@
  * between CHURCHTOWN and MEDIA. The two faces are the files Well Tendered serves (app/fonts, loaded in app/layout.tsx).
  * Mock-ups and his picks: held/churchtown-media in the institrace repo.
  */
-:root { --ink: #1a1a18; --muted: #615f59; --teal: #277370; --deep: #143F3B; --pale: #E4F0EF; --line: #bfd9d6; --brass: #A9782B; --straw: #ecdcb0; --paper: #f5f3ef; --head: var(--font-head), var(--font-sans), "Segoe UI", sans-serif; --sans: var(--font-sans), "Segoe UI", system-ui, sans-serif; }
+:root { --brass-text: #8a6120; --ink: #1a1a18; --muted: #615f59; --teal: #277370; --deep: #143F3B; --pale: #E4F0EF; --line: #bfd9d6; --brass: #A9782B; --straw: #ecdcb0; --paper: #f5f3ef; --head: var(--font-head), var(--font-sans), "Segoe UI", sans-serif; --sans: var(--font-sans), "Segoe UI", system-ui, sans-serif; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
@@ -79,7 +79,7 @@ h2 { font: 800 30px/1.12 var(--head); letter-spacing: -0.012em; }
 .wt .one { background: rgba(255, 255, 255, 0.07); }
 .one .lab { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); }
 .wt .one .lab { color: var(--straw); }
-.one .what { margin-top: 6px; font-weight: 600; font-size: 16px; line-height: 1.35; }
+.one .what { margin-top: 6px; font-weight: 600; font-size: 16px; line-height: 1.35; text-wrap: balance; }
 .one .by { margin-top: 2px; font-size: 14.5px; color: var(--muted); }
 .wt .one .by { color: #b9d2ce; }
 .span { margin-top: 16px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; font-size: 14px; }
@@ -87,7 +87,8 @@ h2 { font: 800 30px/1.12 var(--head); letter-spacing: -0.012em; }
 .span small { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
 .wt .span small { color: #b9d2ce; }
 .span .end { text-align: right; }
-.span .mid { position: relative; text-align: center; font-size: 13px; font-weight: 600; color: var(--brass); }
+/* The darker brass: 4.7 to 1 on the pale card (the mark's own brass is 3.3 to 1 at this size). */
+.span .mid { position: relative; text-align: center; font-size: 13px; font-weight: 600; color: var(--brass-text); }
 .wt .span .mid { color: var(--straw); }
 .span .mid::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed var(--line); }
 .wt .span .mid::before { border-top-color: rgba(255, 255, 255, 0.25); }
@@ -98,7 +99,8 @@ h2 { font: 800 30px/1.12 var(--head); letter-spacing: -0.012em; }
 .go p b { color: var(--ink); font-weight: 600; }
 .wt .go p { color: #b9d2ce; } .wt .go p b { color: #fff; }
 
-/* Duly and Hazel: each on her own card's top edge, waving across the gap. Decorative. */
+/* Duly and Hazel: each on her own card's top edge, waving across the gap. Decorative. When the cards stack there is no
+   gap to wave across, so the two stand together on a line of their own above both cards, on neither business's card. */
 .meet { position: absolute; z-index: 0; left: 50%; bottom: 100%; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 74px; pointer-events: none; }
 .meet img { display: block; height: 100px; width: auto; }
 .meet .hz { height: 90px; }
@@ -140,10 +142,10 @@ h2 { font: 800 30px/1.12 var(--head); letter-spacing: -0.012em; }
   .hero .words { padding: 28px 20px 8px; }
   h1 { font-size: 29px; } .hero .lede { font-size: 16.5px; }
   .band { margin-top: 56px; } h2 { font-size: 24px; }
-  .runs { grid-template-columns: 1fr; gap: 0; }
+  .runs { grid-template-columns: 1fr; gap: 16px; margin-top: 18px; }
   .biz { border-radius: 18px; padding: 24px 20px; }
   .mark { font-size: 22px; }
-  .meet { position: static; transform: none; justify-content: center; gap: 30px; margin: 18px 0 0; }
+  .meet { position: static; transform: none; order: -1; justify-self: center; gap: 30px; margin: 0 0 6px; padding: 0 26px; border-bottom: 2px solid var(--line); }
   .meet img { height: 76px; } .meet .hz { height: 68px; }
   .span b { font-size: 18px; }
   .same { text-align: left; }
@@ -168,7 +170,7 @@ h2 { font: 800 30px/1.12 var(--head); letter-spacing: -0.012em; }
 .side img { display: block; width: 100%; height: auto; border-radius: 16px; }
 .facts { margin: 24px 0 0; display: grid; gap: 16px; }
 .facts dt { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); }
-.facts dd { margin: 4px 0 0; font-size: 15.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.facts dd { margin: 4px 0 0; font-size: 15.5px; line-height: 1.5; overflow-wrap: anywhere; text-wrap: balance; }
 .text p { font-size: 17px; line-height: 1.6; max-width: 38em; text-wrap: pretty; }
 .text p + p { margin-top: 14px; }
 .text .reach { font-size: 15.5px; color: var(--muted); }
