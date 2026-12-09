@@ -1,5 +1,7 @@
 import { type NextFetchEvent, type NextRequest, NextResponse } from "next/server";
 import { neon } from "@neondatabase/serverless";
+import { driverFor } from "@/lib/db/driver";
+import { pageViewKey } from "@/lib/page-view-key";
 
 const BOT_RE = /bot|crawl|spider|slurp|googlebot|bingbot|yandex|facebookexternalhit|twitterbot|linkedinbot/i;
 
@@ -56,6 +58,23 @@ export function middleware(req: NextRequest, event: NextFetchEvent) {
   const referrerDomain = getReferrerDomain(req.headers.get("referer"));
   const device = getDevice(ua);
   const id = crypto.randomUUID();
+
+  // Our own database server (db.institrace.co.uk) speaks TCP, which this Edge middleware cannot open: the row goes to
+  // /api/p, a Node route that writes it with Prisma. A Neon address keeps the direct insert below, unchanged.
+  if (driverFor(dbUrl) === "pg") {
+    event.waitUntil(
+      (async () => {
+        try {
+          await fetch(new URL("/api/p", req.nextUrl.origin), {
+            method: "POST",
+            headers: { "content-type": "application/json", "user-agent": ua, "x-page-view-key": await pageViewKey(dbUrl) },
+            body: JSON.stringify({ path: pathname, referrer: req.headers.get("referer") }),
+          });
+        } catch {}
+      })()
+    );
+    return NextResponse.next();
+  }
 
   event.waitUntil(
     (async () => {

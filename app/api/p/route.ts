@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { pageViewKey } from "@/lib/page-view-key";
 
 const BOT_PATTERNS = [
   "bot", "crawler", "spider", "Googlebot", "Bingbot", "Slurp",
@@ -29,8 +30,12 @@ function extractReferrerDomain(referrer: string | null): string | null {
   }
 }
 
+// Page views from middleware.ts, when the database is our own server (lib/page-view-key.ts); nothing else posts here.
 export async function POST(req: NextRequest) {
   try {
+    const dbUrl = process.env.DATABASE_URL;
+    if (!dbUrl || req.headers.get("x-page-view-key") !== (await pageViewKey(dbUrl))) return NextResponse.json({ ok: true });
+
     const body = await req.json().catch(() => ({}));
     const path = body?.path;
     const referrer = body?.referrer;
@@ -44,7 +49,7 @@ export async function POST(req: NextRequest) {
     const device = getDevice(ua);
     const referrerDomain = extractReferrerDomain(referrer ?? null);
 
-    prisma.pageView
+    await prisma.pageView
       .create({
         data: {
           path: path.slice(0, 500),
